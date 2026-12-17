@@ -1,7 +1,16 @@
 import socket
 
 client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-client.connect(('192.168.1.1', 5000))
 
-client.send(b'Hello from client!')
-print(client.recv(1024).decode())
+
+
+try:
+    client.connect(('127.0.0.1', 54321))
+    client.send('Hello from client!'.encode())
+    print(client.recv(1024).decode())
+        
+except ConnectionRefusedError:
+        print("Connection error occurred. Server is not running")
+
+finally:
+        client.close()
